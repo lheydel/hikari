@@ -17,7 +17,7 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        intellijIdea("263.7031.23")               // 2026.3 EAP; unified IntelliJ IDEA distribution (IC/IU merged since 2025.3)
+        intellijIdea("2026.3.1")                  // unified IntelliJ IDEA distribution (IC/IU merged since 2025.3)
         bundledPlugin("com.intellij.mcpServer")   // bundled since 2025.2 — NOT the marketplace plugin
         // GitWorkingTreesService, GitWorkingTree and the git command runner behind Merge and Remove.
         bundledPlugin("Git4Idea")

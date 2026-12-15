@@ -21,7 +21,7 @@ import javax.swing.JComponent
 import javax.swing.JLabel
 
 /**
- * Tools › MCP Server › mcproxy: whether this IDE's MCP URL is listed in mcproxy's config, and a button that
+ * MCP Server › mcproxy, under Tools on 2026.2 and AI on 2026.3: whether this IDE's MCP URL is listed in mcproxy's config, and a button that
  * lists it ([McproxyConfig]). The button writes at once, as the IDE's own client auto-configuration does, so
  * the page has nothing for Apply or Cancel to act on.
  */

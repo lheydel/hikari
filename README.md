@@ -151,9 +151,10 @@ POSIX `sh` command, which Claude Code runs through Git Bash on Windows.
 ## mcproxy
 
 mcproxy presents every running JetBrains IDE as one Claude Code entry, and finds them through
-the `upstreams` of its config, `~/.config/mcproxy/config.toml`. **Settings | Tools | MCP Server | mcproxy**
-shows this IDE's MCP URL and whether that config lists it; **Add to mcproxy** lists it, at once, with no
-Apply. Run it again whenever the IDE's port moves.
+the `upstreams` of its config, `~/.config/mcproxy/config.toml`. **mcproxy**, under the MCP Server settings
+page (**Settings | Tools** on 2026.2, **Settings | AI** on 2026.3), shows this IDE's MCP URL and whether that
+config lists it; **Add to mcproxy** lists it, at once, with no Apply. Run it again whenever the IDE's port
+moves.
 
 - An IDE is the trailing comment on its `upstreams` line, `# <product name>` (`# IntelliJ IDEA`,
   `# RustRover`). Every group with `adapter = "jetbrains"` ends up with exactly one line holding this
@@ -279,7 +280,7 @@ The build targets a specific toolchain (each pinned for a concrete reason):
 - **Kotlin 2.4.21** — 2026.3's bundled Kotlin plugin ships metadata 2.5.0, one minor version ahead, which
   is as far ahead as a compiler reads.
 - **JVM 25**, the runtime 2026.2 and 2026.3 ship with (`kotlin { jvmToolchain(25) }`).
-- Platform dependency is `intellijIdea("263.7031.23")`, the 2026.3 EAP (the `IC`/`IU` artifacts merged since
+- Platform dependency is `intellijIdea("2026.3.1")`, a released build (the `IC`/`IU` artifacts merged since
   2025.3); the plugin still loads from 2026.2 on, and `verifyPlugin` checks each.
 - Depends on the bundled `com.intellij.mcpServer` plugin and the bundled modules
   `intellij.platform.vcs.impl` (for `ChangeListManagerEx`, the patch builder, the line-status tracker) and
@@ -325,7 +326,7 @@ src/main/kotlin/dev/kosmio/hikari/
     ClaudeTabSweeper.kt                 # deleting the records of gone tabs when the project closes
     ClaudeTabSessions.kt                # where a tab's session and the hook's settings are written, and whether a session can resume
   mcproxy/
-    McproxyConfigurable.kt              # the Tools › MCP Server › mcproxy settings page
+    McproxyConfigurable.kt              # the MCP Server › mcproxy settings page
     McproxyConfig.kt                    # listing an IDE's URL in mcproxy's config, as a pure text edit
     McproxyConfigFile.kt                # the config's path, and its atomic write
 src/main/resources/META-INF/plugin.xml

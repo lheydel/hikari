@@ -29,7 +29,7 @@ must stay empty.
 - `./gradlew buildPlugin verifyPlugin --no-build-cache` — keep `--no-build-cache`: when the user's IDE is
   building the same `build/` dir, the build cache fails to pack (`Could not get file mode …`). Not a code error.
 - **Always run `verifyPlugin`** — it binary-checks the plugin against the newest build of every platform line
-  from `sinceBuild` on (2026.2.3 and the 2026.3 EAP) and catches API drift that compilation alone misses. A
+  from `sinceBuild` on, EAP builds included, and catches API drift that compilation alone misses. A
   compatibility problem fails it; internal API usage is reported without failing it (`failureLevel`).
 - Artifact: `build/distributions/hikari-<version>.zip`.
 - **Every code change needs a reinstall to test live**: Settings → Plugins → ⚙ → Install Plugin from Disk →
@@ -71,8 +71,9 @@ must stay empty.
 
 ## Toolchain — pinned for hard reasons (don't "upgrade" blindly)
 
-- `intellijIdea("263.7031.23")`, the 2026.3 EAP, **not** `create("IC", …)` — IC/IU stopped being separate Maven
-  artifacts at 2025.3. Once 2026.3 is released, pin the released version instead.
+- `intellijIdea("2026.3.1")`, **not** `create("IC", …)` — IC/IU stopped being separate Maven artifacts at
+  2025.3. Pin a released build, never an EAP: an EAP build expires, and past its date `buildSearchableOptions`
+  cannot start it (`This IDE build has expired`), which fails `buildPlugin`.
 - IntelliJ Platform Gradle Plugin **2.16+** requires **Gradle 9+** (hence the 9.4.1 wrapper).
 - Kotlin **2.4.21** — 2026.3's bundled Kotlin plugin ships jars with metadata 2.5.0, and a compiler reads
   metadata at most one minor version ahead of its own; an older one fails with "Module was compiled with an
@@ -390,7 +391,7 @@ The widest of them serialises to 9 263 c ≈ 2 316 t, at `chars / 4` per `SESSIO
 - `src/main/kotlin/dev/kosmio/hikari/claudetab/ClaudeTabCustomizer.kt` — the recording hook, its `--settings` file, and `--resume` added when a hikari tab's `claude` starts.
 - `src/main/kotlin/dev/kosmio/hikari/claudetab/ClaudeTabSweeper.kt` — deleting, when a project closes, the session records of tabs that are gone.
 - `src/main/kotlin/dev/kosmio/hikari/claudetab/ClaudeTabSessions.kt` — the per-tab session records: their location, the hook input they hold, and whether one can resume; and where the shared `--settings` file lives.
-- `src/main/kotlin/dev/kosmio/hikari/mcproxy/McproxyConfigurable.kt` — the Tools › MCP Server › mcproxy settings page.
+- `src/main/kotlin/dev/kosmio/hikari/mcproxy/McproxyConfigurable.kt` — the MCP Server › mcproxy settings page (under Tools on 2026.2, AI on 2026.3).
 - `src/main/kotlin/dev/kosmio/hikari/mcproxy/McproxyConfig.kt` — listing an IDE's URL in mcproxy's config, as a pure text edit.
 - `src/main/kotlin/dev/kosmio/hikari/mcproxy/McproxyConfigFile.kt` — the config's path, and its atomic write.
 - `src/main/kotlin/dev/kosmio/hikari/indexing/IndexExclusionContributor.kt` — the file-index contributor that excludes what the patterns match, and the rescan after an edit.
