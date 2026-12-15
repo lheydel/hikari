@@ -46,6 +46,9 @@
     <extensions defaultExtensionNs="com.intellij.mcpServer">
         <mcpToolset implementation="dev.kosmio.hikari.changelist.HikariChangelistToolset"/>
         <mcpToolset implementation="dev.kosmio.hikari.analysis.HikariAnalysisToolset"/>
+        <!-- Last, so the IDE's own Exposed Tools provider cannot re-enable what it switches off. -->
+        <mcpToolFilterProvider implementation="dev.kosmio.hikari.changelist.BuiltInChangelistToolsFilter"
+                               order="last"/>
     </extensions>
 
     <extensions defaultExtensionNs="com.intellij">

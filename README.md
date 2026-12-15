@@ -50,6 +50,9 @@ signatures and the lines they span — no bodies — so the read that follows is
 
 ### Changelists
 
+From 2026.3 the IDE's MCP server has changelist tools of its own, two of them under the same names as these.
+hikari switches those off, so a client sees one set.
+
 | Tool | Arguments | Purpose |
 |---|---|---|
 | `list_changelists` | — | Read every local changelist with its files, plus the project's unversioned (new, not-yet-tracked) files. One `# name [flags] — first line of comment (Nc)` line per changelist, then one indented `<T> <project-relative path>` line per file, T being M/A/D/M for modified/added/deleted/moved. New files are listed under `# unversioned` with a `?`. Read a comment in full with `get_changelist_comment`. |
@@ -300,6 +303,7 @@ src/main/kotlin/dev/kosmio/hikari/
   ProjectPaths.kt                       # project-relative path helpers, shared by every toolset this plugin contributes
   changelist/
     HikariChangelistToolset.kt          # the McpToolset with all changelist tool methods
+    BuiltInChangelistToolsFilter.kt     # switches off the MCP server's bundled changelist tools
     Models.kt                           # @Serializable result/DTO types
   analysis/
     HikariAnalysisToolset.kt            # the McpToolset with call_tree and outline

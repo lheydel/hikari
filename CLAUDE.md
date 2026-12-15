@@ -149,6 +149,14 @@ must stay empty.
   visible to a caller. String returns sidestep this for results; it still binds any parameter type.
 - Project: `currentCoroutineContext().project` (import `com.intellij.mcpserver.project`).
 - Register each toolset with its own `<mcpToolset>` in `plugin.xml`.
+- **A tool name holds one tool, silently.** The MCP SDK's `FeatureRegistry` keys tools by name, so of two
+  toolsets declaring the same name one survives, chosen by registration order, with nothing logged. 2026.3's
+  bundled `ChangeListToolset` declares `create_changelist` and `delete_changelist`, and
+  `BuiltInChangelistToolsFilter` switches that whole toolset off. A `McpToolFilterProvider` matches a tool by
+  `descriptor.category.fullyQualifiedName`, its toolset's class (`ToolsetReflection_utilKt`), never by a
+  name two toolsets share. It must be registered `order="last"`: providers run in extension order
+  (`McpServerService.getMcpToolsFiltered`), and `DisallowListBasedMcpToolFilterProvider`, behind the Exposed
+  Tools page, sets every tool the user has not switched off back to enabled.
 - **A toolset's class name is its category in the IDE's MCP settings, so it carries the `Hikari` prefix.** The
   category's short name is the class's simple name (`ToolsetReflection_utilKt.toolConversions`), shown with
   `Toolset` removed (`McpToolCategoryKt.getPresentableName`),
@@ -371,6 +379,7 @@ The widest of them serialises to 9 263 c ≈ 2 316 t, at `chars / 4` per `SESSIO
 
 - `src/main/kotlin/dev/kosmio/hikari/ProjectPaths.kt` — project-relative path helpers, shared by every toolset this plugin contributes.
 - `src/main/kotlin/dev/kosmio/hikari/changelist/HikariChangelistToolset.kt` — the changelist `McpToolset`, its tools, private helpers.
+- `src/main/kotlin/dev/kosmio/hikari/changelist/BuiltInChangelistToolsFilter.kt` — the filter that switches off the MCP server's bundled changelist tools.
 - `src/main/kotlin/dev/kosmio/hikari/changelist/Models.kt` — `@Serializable` result DTOs for the changelist tools.
 - `src/main/kotlin/dev/kosmio/hikari/analysis/HikariAnalysisToolset.kt` — the analysis `McpToolset`.
 - `src/main/kotlin/dev/kosmio/hikari/analysis/CallTreeTraversal.kt` — the traversal engine behind `call_tree`.
@@ -398,7 +407,7 @@ The widest of them serialises to 9 263 c ≈ 2 316 t, at `chars / 4` per `SESSIO
 - `src/main/kotlin/dev/kosmio/hikari/indexing/IndexExclusionSettings.kt` — the global and per-project pattern lists.
 - `src/main/kotlin/dev/kosmio/hikari/indexing/ExclusionPatterns.kt` — the glob syntax and its matching.
 - `src/main/kotlin/dev/kosmio/hikari/indexing/IndexExclusionsConfigurable.kt` — the Tools › Index Exclusions settings page.
-- `src/main/resources/META-INF/plugin.xml` — the `<mcpToolset>` registrations, the extension point, the optional `<depends>`, the worktree action, its notification group, the `.worktreeinclude` startup activity, the mcproxy and index-exclusion settings pages and the file-index contributor.
+- `src/main/resources/META-INF/plugin.xml` — the `<mcpToolset>` registrations, the filter switching off the bundled changelist tools, the extension point, the optional `<depends>`, the worktree action, its notification group, the `.worktreeinclude` startup activity, the mcproxy and index-exclusion settings pages and the file-index contributor.
 - `src/main/resources/META-INF/hikari-kotlin.xml` — loaded only when the Kotlin plugin is present.
 - `src/main/resources/META-INF/hikari-terminal.xml` — loaded only when the terminal plugin is present: the Claude tab action, its notification group, the terminal customizer and the project-close sweep.
 
